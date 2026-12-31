@@ -14,7 +14,7 @@ from Globals import bantuan,admin,unrecognized,empty,success,syntax,details,exis
 
 t=teamtalk.TeamTalkServer()
 notifications=handler.request("NOTIFICATIONS")
-bot_telegram = Bot(token)
+bot_telegram = Bot(token) if token else None
 @t.subscribe("messagedeliver")
 def message(server,params):
 	global notifications
@@ -46,7 +46,7 @@ def message(server,params):
 							f"🔔 <b>Request Akun Baru</b> dari: {sender['nickname']}\n\n"
 							f"<b>Detail:</b>\n"
 							f"- Username: {info[0]}\n"
-							f"- Password: {info[1]}\n"
+							"- Password: tersimpan terenkripsi, tidak dikirim ke chat\n"
 							f"- Nama: {info[2]}"
 						)
 						daftar_admin = id if isinstance(id, list) else [id]
@@ -88,8 +88,7 @@ def message(server,params):
 							f"🔔 <b>Request Channel Baru</b> dari: {sender['nickname']}\n\n"
 							f"<b>Detail:</b>\n"
 							f"- Nama Channel: {info[0]}\n"
-							f"- Password: {info[1]}\n"
-							f"- Op Password: {info[2]}\n"
+							"- Password: tersimpan terenkripsi, tidak dikirim ke chat\n"
 							f"- Topik: {info[3]}"
 						)
 						daftar_admin = id if isinstance(id, list) else [id]

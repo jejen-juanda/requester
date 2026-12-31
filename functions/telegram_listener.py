@@ -12,7 +12,8 @@ logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s
 logger = logging.getLogger(__name__)
 
 def is_admin(chat_id):
-    return str(chat_id) in str(id)
+    daftar_admin = id if isinstance(id, (list, tuple, set)) else [id]
+    return str(chat_id) in {str(admin_id) for admin_id in daftar_admin}
 
 def save_tracking(category, nickname, status, admin_name):
     """Menyimpan jejak keputusan Admin ke folder tracking dengan enkripsi."""

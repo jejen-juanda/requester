@@ -1,3 +1,12 @@
+import os
+
+from functions.konfigurasi import ambil_bagian, muat_konfigurasi
+
+_konfigurasi = muat_konfigurasi()
+_telegram = ambil_bagian(_konfigurasi, "telegram")
+_enkripsi = ambil_bagian(_konfigurasi, "enkripsi")
+_teamtalk = ambil_bagian(_konfigurasi, "teamtalk")
+
 settings={
 	"HOST": "example.com",
 	"TCPPORT": "10333",
@@ -10,6 +19,7 @@ settings={
 	"DISK_QUOTA": 136870912,
 	"NOTIFICATIONS": "True"
 }
+settings.update({str(kunci).upper(): nilai for kunci, nilai in _teamtalk.items()})
 bantuan="""bp nama pengguna, kata sandi, nama depan. Mengajukan permintaan untuk akun pengguna yang dapat ditinjau oleh administrator kapan saja.
 bc nama channel, kata sandi channel, kata sandi operator channel, topik channel. Mengajukan permintaan untuk proses pembuatan channel yang dapat ditinjau oleh administrator kapan saja."""
 admin="""I've noticed that you're an administrator, here are a few useful commands for you.
@@ -30,8 +40,9 @@ null="The specified name has not been found, please make sure you're spelling it
 deleted="The specified request has been removed."
 cleared="The command has been executed successfully."
 incorrect="Invalid argument, please refer to the help section for more information on how to use this command."
-token=""
-id=
+token = os.environ.get("TELEGRAM_BOT_TOKEN") or str(_telegram.get("token", ""))
+id = _telegram.get("admin_ids", [])
+kunci_enkripsi = os.environ.get("REQUESTER_FERNET_KEY") or str(_enkripsi.get("kunci_fernet", ""))
 cnotification=" has just made a channel request."
 unotification=" has just made a user-account-request."
 notifications=None

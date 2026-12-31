@@ -1,0 +1,21 @@
+{
+    "enkripsi": {
+        "kunci_fernet": ""
+    },
+    "teamtalk": {
+        "DISK_QUOTA": 136870912,
+        "HOST": "example.com",
+        "NOTIFICATIONS": "True",
+        "PASSWORD": "guest",
+        "TARGET_CHANNEL": "User",
+        "TCPPORT": "10333",
+        "UDPPORT": "10333",
+        "USERNAME": "guest",
+        "client": "TeamTalk Request manager",
+        "nickname": "TT Request Manager"
+    },
+    "telegram": {
+        "admin_ids": [],
+        "token": ""
+    }
+}

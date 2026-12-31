@@ -4,3 +4,6 @@ __pycache__/
 requests/
 tracking/
 *.ini
+config.json
+.venv/
+*.pyc
